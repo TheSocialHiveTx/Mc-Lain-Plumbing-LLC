@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Metadata -->
+  <title>Mc Lain Plumbing LLC | Pasadena, TX Plumber | Veteran Owned</title>
+  <meta name="description" content="Mc Lain Plumbing LLC is Pasadena's trusted veteran-owned plumber. 24/7 emergency repairs, drain cleaning, and 5-star service. Call (281) 802-4615 now!">
+  <meta name="keywords" content="Plumber Pasadena TX, Emergency Plumbing Pasadena, Veteran Owned Plumber, Drain Cleaning Pasadena, 24/7 Plumber Texas">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+    
+    .gradient-overlay {
+      background: linear-gradient(0deg, rgba(0,34,84,0.95) 0%, rgba(0,34,84,0.5) 100%);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .emergency-pulse {
+      animation: pulse-red 2s infinite;
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .faq-active .faq-content {
+      max-height: 500px;
+    }
+    .faq-active .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PlumbingContractor",
+    "name": "Mc Lain Plumbing LLC",
+    "image": "https://images.unsplash.com/photo-1504148455328-4362779f4a65",
+    "@id": "https://mclain-plumbing.com",
+    "url": "https://mclain-plumbing.com",
+    "telephone": "+12818024615",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2710 Preston Ave",
+      "addressLocality": "Pasadena",
+      "addressRegion": "TX",
+      "postalCode": "77503",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 29.6911,
+      "longitude": -95.2091
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "9"
+    }
+  }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden pt-[112px] md:pt-[128px]">
+
+  <!-- STICKY EMERGENCY TOP BANNER -->
+  <div class="fixed top-0 left-0 right-0 z-[100] bg-red-600 text-white py-2 px-4 shadow-xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 md:gap-4 text-[10px] md:text-sm font-black uppercase tracking-widest text-center">
+      <i data-lucide="zap" class="w-4 h-4 fill-current animate-bounce"></i>
+      <span>24/7 Emergency Help: (281) 802-4615</span>
+      <span class="hidden sm:inline">|</span>
+      <span class="hidden sm:inline">Pasadena & Surrounding Areas</span>
+      <i data-lucide="zap" class="w-4 h-4 fill-current animate-bounce"></i>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <nav class="fixed top-[32px] md:top-[36px] left-0 right-0 z-[90] bg-white/95 backdrop-blur-md shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 md:h-20">
+        <div class="flex-shrink-0">
+          <a href="#" class="text-2xl font-bold text-blue-900 oswald">
+            Mc Lain <span class="text-blue-600">Plumbing</span>
+          </a>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#services" class="text-slate-700 hover:text-blue-600 font-semibold transition">Services</a>
+          <a href="#about" class="text-slate-700 hover:text-blue-600 font-semibold transition">Why Us</a>
+          <a href="#reviews" class="text-slate-700 hover:text-blue-600 font-semibold transition">Reviews</a>
+          <a href="#faq" class="text-slate-700 hover:text-blue-600 font-semibold transition">FAQ</a>
+          <a href="tel:2818024615" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-full flex items-center gap-2 font-bold transition transform active:scale-95 shadow-lg">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (281) 802-4615
+          </a>
+        </div>
+
+        <div class="md:hidden">
+          <button id="mobile-menu-button" class="text-slate-700 p-2" aria-label="Toggle menu">
+            <i data-lucide="menu" class="w-8 h-8"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-xl">
+      <div class="px-4 py-6 space-y-4">
+        <a href="#services" class="mobile-link block text-lg font-bold border-b border-slate-50 pb-2">Services</a>
+        <a href="#about" class="mobile-link block text-lg font-bold border-b border-slate-50 pb-2">Why Us</a>
+        <a href="#reviews" class="mobile-link block text-lg font-bold border-b border-slate-50 pb-2">Reviews</a>
+        <a href="#faq" class="mobile-link block text-lg font-bold">FAQ</a>
+        <a href="tel:2818024615" class="w-full bg-blue-600 text-white text-center py-4 rounded-xl flex items-center justify-center gap-3 font-bold text-xl shadow-lg">
+          <i data-lucide="phone-call" class="w-6 h-6"></i>
+          Call Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative pt-12 md:pt-24 pb-20 md:pb-40 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1504148455328-4362779f4a65?auto=format&fit=crop&q=80&w=1920" alt="Plumbing Service Background" class="w-full h-full object-cover">
+        <div class="absolute inset-0 gradient-overlay"></div>
+      </div>
+      
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <div class="inline-flex items-center gap-2 bg-blue-600/40 backdrop-blur-sm border border-blue-400 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Veteran-Owned & Operated
+          </div>
+          <div class="inline-flex items-center gap-2 bg-red-600 border border-red-400 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider animate-pulse">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            24/7 Emergency Support
+          </div>
+        </div>
+        
+        <h1 class="text-4xl md:text-7xl font-extrabold text-white mb-6 leading-tight max-w-4xl oswald tracking-tight">
+          Pasadena's Trusted <span class="text-blue-400">Local Plumber</span> for Fast, Reliable Help
+        </h1>
+        
+        <p class="text-lg md:text-2xl text-slate-200 mb-10 max-w-2xl font-medium leading-relaxed">
+          High-quality plumbing solutions with veteran discipline. From emergency leaks to new installations, we serve Pasadena, TX with 5-star integrity.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <a href="tel:2818024615" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white text-xl font-black px-12 py-6 rounded-2xl shadow-2xl flex items-center justify-center gap-4 transition transform hover:scale-105 active:scale-95">
+            <i data-lucide="phone-call" class="w-8 h-8"></i>
+            CALL (281) 802-4615
+          </a>
+          <a href="#services" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 text-lg font-bold px-8 py-5 rounded-xl transition">
+            Explore Services
+          </a>
+        </div>
+        
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-white w-full max-w-4xl">
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex text-yellow-400">
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest">5.0 Google Rated</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 md:border-l border-white/20">
+            <i data-lucide="truck" class="w-6 h-6 text-blue-400"></i>
+            <span class="text-xs font-bold uppercase tracking-widest">Fast Dispatch</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 border-l border-white/20">
+            <i data-lucide="shield" class="w-6 h-6 text-blue-400"></i>
+            <span class="text-xs font-bold uppercase tracking-widest">Licensed/Insured</span>
+          </div>
+          <div class="flex flex-col items-center gap-2 border-l border-white/20">
+            <i data-lucide="map-pin" class="w-6 h-6 text-blue-400"></i>
+            <span class="text-xs font-bold uppercase tracking-widest">Locally Owned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="bg-yellow-50 py-4 border-y border-yellow-100 overflow-hidden whitespace-nowrap">
+      <div class="flex animate-marquee gap-12 md:gap-24 font-bold text-yellow-800 uppercase tracking-tighter items-center">
+        <!-- Replicated for smooth loop -->
+        <div class="flex items-center gap-6">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Licensed & Insured</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>24/7 Emergency Support</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Veteran Owned</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Licensed & Insured</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>24/7 Emergency Support</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Veteran Owned</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Licensed & Insured</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>24/7 Emergency Support</span>
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i><span>Veteran Owned</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-blue-600 font-bold tracking-widest text-sm mb-4 uppercase">What We Do</h2>
+          <h3 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 oswald">Professional Plumbing Solutions</h3>
+          <div class="w-24 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service Card 1 (Emergency) -->
+          <div class="p-8 border rounded-3xl card-hover bg-red-50 border-red-100 group">
+            <div class="w-16 h-16 bg-red-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition">
+              <i data-lucide="alert-circle" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-2xl font-bold mb-4 oswald">Emergency Repairs</h4>
+            <p class="text-slate-600 mb-6 leading-relaxed">Burst pipes, severe leaks, or overflowing toilets? We offer rapid-response emergency services 24/7.</p>
+            <a href="tel:2818024615" class="flex items-center gap-2 text-red-600 font-black hover:gap-4 transition-all">
+              IMMEDIATE HELP <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+          </div>
+
+          <!-- Service Card 2 -->
+          <div class="p-8 border border-slate-100 bg-slate-50 rounded-3xl card-hover group">
+            <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition">
+              <i data-lucide="droplet" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-2xl font-bold mb-4 oswald">Drain Cleaning</h4>
+            <p class="text-slate-600 mb-6 leading-relaxed">From simple kitchen clogs to main line blockages, we use professional equipment to clear your pipes.</p>
+            <a href="tel:2818024615" class="text-blue-600 font-bold">Call for Estimate</a>
+          </div>
+
+          <!-- Service Card 3 -->
+          <div class="p-8 border border-slate-100 bg-slate-50 rounded-3xl card-hover group">
+            <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition">
+              <i data-lucide="thermometer" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-2xl font-bold mb-4 oswald">Water Heaters</h4>
+            <p class="text-slate-600 mb-6 leading-relaxed">Repair and installation of traditional and tankless units. Get hot water back fast with Mc Lain.</p>
+            <a href="tel:2818024615" class="text-blue-600 font-bold">Call for Estimate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="about" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-1/3 h-full bg-blue-600/5 skew-x-12"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:row items-center gap-16 lg:flex-row">
+          <div class="lg:w-1/2">
+            <h2 class="text-blue-400 font-bold tracking-widest text-sm mb-4 uppercase">The Veteran Difference</h2>
+            <h3 class="text-4xl md:text-5xl font-black mb-8 oswald leading-tight">Reliable Plumbing with Local Integrity</h3>
+            
+            <div class="space-y-8">
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-14 h-14 bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400">
+                  <i data-lucide="shield" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Veteran-Owned Discipline</h4>
+                  <p class="text-slate-400">We apply military-grade precision and honesty to every service call. No cut corners, ever.</p>
+                </div>
+              </div>
+              
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-14 h-14 bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400">
+                  <i data-lucide="check-circle" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Upfront Transparent Pricing</h4>
+                  <p class="text-slate-400">We provide clear estimates before work begins. No surprises, no hidden fees, just honest work.</p>
+                </div>
+              </div>
+              
+              <div class="flex gap-6">
+                <div class="flex-shrink-0 w-14 h-14 bg-blue-600/20 border border-blue-500/30 rounded-2xl flex items-center justify-center text-blue-400">
+                  <i data-lucide="map" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Deep Pasadena Roots</h4>
+                  <p class="text-slate-400">We aren't a national franchise. We are your neighbors, committed to serving our local Texas community.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="lg:w-1/2 w-full">
+            <div class="relative rounded-[40px] overflow-hidden border-8 border-slate-800 shadow-2xl aspect-square md:aspect-video lg:aspect-square">
+              <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&q=80&w=800" alt="Workmanship" class="w-full h-full object-cover grayscale-[0.3] hover:grayscale-0 transition duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+              <div class="absolute bottom-8 left-8 right-8 bg-blue-600 p-8 rounded-3xl shadow-2xl">
+                <div class="flex items-center gap-6">
+                  <span class="text-5xl font-black">5.0</span>
+                  <div class="h-12 w-px bg-white/20"></div>
+                  <div>
+                    <div class="flex text-yellow-400 mb-1">
+                      <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                      <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                      <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                      <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                      <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm font-bold uppercase tracking-widest">Average Google Rating</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-slate-50">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 oswald">Common Questions</h2>
+          <p class="text-slate-600 text-lg">Quick answers about our professional plumbing services.</p>
+        </div>
+        
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm transition group faq-active">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+              <span class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">Are you licensed and insured in Pasadena?</span>
+              <i data-lucide="chevron-down" class="chevron text-blue-600 transition-transform w-6 h-6"></i>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-6 text-slate-600 leading-relaxed pt-2 border-t border-slate-50">
+                Yes! Mc Lain Plumbing LLC is fully licensed and insured for all plumbing operations in Pasadena, TX. Your property and peace of mind are our top priorities.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm transition group">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+              <span class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">Do you handle 24/7 emergencies?</span>
+              <i data-lucide="chevron-down" class="chevron text-blue-600 transition-transform w-6 h-6"></i>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-6 text-slate-600 leading-relaxed pt-2 border-t border-slate-50">
+                Absolutely. Plumbing disasters don't wait for business hours. We prioritize emergency calls like burst pipes and sewer backups around the clock.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm transition group">
+            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+              <span class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">How fast can you be at my home?</span>
+              <i data-lucide="chevron-down" class="chevron text-blue-600 transition-transform w-6 h-6"></i>
+            </button>
+            <div class="faq-content">
+              <div class="px-6 pb-6 text-slate-600 leading-relaxed pt-2 border-t border-slate-50">
+                We pride ourselves on rapid response. For emergencies, we dispatch immediately. For standard calls, we typically offer same-day or next-day service.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="py-24 bg-blue-600 text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+        <i data-lucide="wrench" class="w-[400px] h-[400px]"></i>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <h2 class="text-4xl md:text-6xl font-black mb-8 oswald">Don't Wait for a Flood!</h2>
+        <p class="text-xl text-blue-100 mb-12 max-w-2xl mx-auto leading-relaxed">
+          Contact Mc Lain Plumbing LLC today. Get professional help from the veteran-owned team Pasadena trusts.
+        </p>
+        
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+          <a href="tel:2818024615" class="w-full md:w-auto bg-white text-blue-600 hover:bg-blue-50 text-3xl font-black px-12 py-7 rounded-[32px] flex items-center justify-center gap-4 transition shadow-2xl transform hover:scale-105 active:scale-95">
+            <i data-lucide="phone-call" class="w-10 h-10"></i>
+            (281) 802-4615
+          </a>
+          
+          <div class="flex flex-col items-start text-left bg-blue-700/50 p-8 rounded-3xl border border-blue-400/30 backdrop-blur-sm">
+            <div class="flex items-center gap-4 mb-4">
+              <i data-lucide="map-pin" class="text-blue-300 w-6 h-6"></i>
+              <span class="font-bold text-lg">2710 Preston Ave, Pasadena, TX</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <i data-lucide="clock" class="text-blue-300 w-6 h-6"></i>
+              <span class="font-bold text-lg">Serving Pasadena & Greater Area 24/7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 pb-32 md:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="col-span-1 lg:col-span-2">
+          <span class="text-3xl font-bold text-white oswald mb-6 block">Mc Lain <span class="text-blue-600">Plumbing</span> LLC</span>
+          <p class="max-w-md mb-8 leading-relaxed">
+            Pasadena's premier veteran-owned plumbing contractor. We provide high-integrity service to residential and commercial clients across Texas.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="flex text-yellow-500">
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+            </div>
+            <p class="text-sm font-black uppercase tracking-widest text-white">5.0 Star Rated Local Business</p>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-b border-slate-800 pb-2">Quick Navigation</h4>
+          <ul class="space-y-4">
+            <li><a href="#services" class="hover:text-blue-500 transition font-medium">Core Services</a></li>
+            <li><a href="#about" class="hover:text-blue-500 transition font-medium">Why Choose Us</a></li>
+            <li><a href="#faq" class="hover:text-blue-500 transition font-medium">Plumbing FAQ</a></li>
+            <li><a href="tel:2818024615" class="hover:text-blue-500 transition font-bold text-white">Call for Service</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-b border-slate-800 pb-2">Location & Contact</h4>
+          <address class="not-italic space-y-4 font-medium">
+            <p class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-blue-600 mt-1"></i> 2710 Preston Ave<br>Pasadena, TX 77503</p>
+            <p class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-blue-600"></i> (281) 802-4615</p>
+          </address>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t border-slate-800 text-center text-sm">
+        <p>&copy; 2024 Mc Lain Plumbing LLC. All rights reserved. | Licensed Plumbing Contractor (TX) | Veteran Owned & Operated.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY CTA BAR -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-[100] p-4 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.1)]">
+    <a href="tel:2818024615" class="flex items-center justify-between w-full bg-blue-600 text-white font-black text-xl px-6 py-4 rounded-2xl shadow-xl active:scale-95 transition-transform">
+      <div class="flex items-center gap-3">
+        <i data-lucide="phone" class="w-6 h-6 fill-current"></i>
+        <span>CALL NOW</span>
+      </div>
+      <span class="text-sm opacity-80">(281) 802-4615</span>
+    </a>
+  </div>
+
+  <!-- FLOATING EMERGENCY FAB -->
+  <a href="tel:2818024615" class="fixed bottom-24 right-6 md:bottom-12 md:right-12 z-[110] w-16 h-16 md:w-24 md:h-24 bg-red-600 text-white rounded-full flex items-center justify-center shadow-2xl border-4 border-white emergency-pulse hover:scale-110 transition active:scale-95 group" aria-label="Emergency Call">
+    <i data-lucide="phone-call" class="w-8 h-8 md:w-12 md:h-12"></i>
+    <span class="absolute right-full mr-4 bg-slate-900 text-white text-xs font-black py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none hidden md:block uppercase">24/7 Emergency Service</span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // FAQ Accordion Logic
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const toggle = item.querySelector('.faq-toggle');
+      toggle.addEventListener('click', () => {
+        // Close others
+        faqItems.forEach(otherItem => {
+          if (otherItem !== item) otherItem.classList.remove('faq-active');
+        });
+        // Toggle current
+        item.classList.toggle('faq-active');
+      });
+    });
+
+    // Close mobile menu on outside click
+    window.addEventListener('click', (e) => {
+      if (!mobileBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
